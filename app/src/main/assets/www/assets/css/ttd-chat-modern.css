@@ -1,0 +1,167 @@
+/* =====================================================================
+   TTD Chat – giao diện hiện đại (ghi đè lên giao diện cơ bản trong trochuyen.php)
+   Dùng chung cho Chat nhóm và Tin nhắn riêng cá nhân.
+   ===================================================================== */
+:root {
+    --zl-blue: #2f6bff; --zl-violet: #6a4cff;
+    --zl-grad: linear-gradient(135deg, #2f6bff 0%, #6a4cff 100%);
+    --zl-blue-soft: #eaf0ff; --zl-blue-hover: #f3f6fc;
+    --zl-ink: #0f1c33; --zl-sub: #71829e; --zl-line: #e6eaf2; --zl-chat: #eaf0f9;
+    --zl-red: #e5384d; --zl-shadow: 0 6px 24px rgba(15, 28, 51, .10);
+}
+.zl-app { font-family: 'Plus Jakarta Sans', 'Segoe UI', Roboto, system-ui, sans-serif; letter-spacing: .1px; }
+.zl-app *::-webkit-scrollbar { width: 6px; }
+.zl-app *::-webkit-scrollbar-thumb { background: #cbd5e4; border-radius: 6px; }
+.zl-app * { scrollbar-width: thin; scrollbar-color: #cbd5e4 transparent; }
+
+/* ---------- cột trái ---------- */
+.zl-left { width: 360px; background: #fff; border-right: 1px solid var(--zl-line); box-shadow: 2px 0 18px rgba(15, 28, 51, .04); z-index: 2; }
+.zl-seg { padding: 14px 14px 2px; }
+.zl-seg-in { display: flex; gap: 2px; background: #eef2f8; border-radius: 13px; padding: 3px; }
+.zl-seg-in button { flex: 1; height: 36px; border-radius: 10px; font-size: 13.5px; font-weight: 700; color: var(--zl-sub); display: inline-flex; align-items: center; justify-content: center; gap: 7px; transition: background .15s, color .15s, box-shadow .15s; }
+.zl-seg-in button:hover { color: var(--zl-ink); }
+.zl-seg-in button.on { background: #fff; color: var(--zl-blue); box-shadow: 0 2px 8px rgba(15, 28, 51, .12); }
+.zl-seg-in .n { background: var(--zl-red); color: #fff; border-radius: 9px; font-size: 10.5px; font-weight: 700; min-width: 18px; height: 18px; line-height: 18px; padding: 0 5px; text-align: center; }
+.zl-top { padding: 12px 14px 6px; }
+.zl-search input { height: 38px; border-radius: 19px; background: #f1f4f9; font-size: 14px; padding-left: 38px; transition: box-shadow .15s, background .15s; }
+.zl-search input:focus { background: #fff; box-shadow: 0 0 0 2px rgba(47, 107, 255, .35); }
+.zl-search i { left: 14px; }
+.zl-ico { border-radius: 10px; transition: background .15s, color .15s; }
+.zl-ico.grad { background: var(--zl-grad); color: #fff; width: 38px; height: 38px; border-radius: 12px; box-shadow: 0 4px 12px rgba(79, 70, 229, .3); }
+.zl-ico.grad:hover { filter: brightness(1.06); color: #fff; background: var(--zl-grad); }
+.zl-tabs { padding: 4px 16px 4px; gap: 16px; }
+.zl-tab { padding: 8px 0 6px; font-weight: 700; }
+.zl-tab.on { border-bottom-width: 3px; border-image: var(--zl-grad) 1; }
+.zl-list { padding: 4px 0 10px; }
+.zl-row { margin: 1px 8px; padding: 0 10px; height: 70px; border-radius: 14px; transition: background .12s; }
+.zl-row:hover { background: var(--zl-blue-hover); }
+.zl-row.on { background: linear-gradient(90deg, #e8efff, #f1edff); }
+.zl-row.on::before { content: ''; position: absolute; left: -8px; top: 18px; bottom: 18px; width: 4px; border-radius: 0 4px 4px 0; background: var(--zl-grad); }
+.zl-name { font-weight: 600; }
+.zl-prev { font-size: 13px; }
+.zl-badge { background: linear-gradient(135deg, #ff5a6e, #e5384d); box-shadow: 0 2px 6px rgba(229, 56, 77, .35); }
+.zl-av .a { box-shadow: 0 2px 8px rgba(15, 28, 51, .15); }
+.zl-row.unread .zl-av .a { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--zl-blue); }
+.zl-av .a img { width: 100%; height: 100%; object-fit: cover; }
+.zl-empty-list { padding: 48px 24px; }
+.zl-empty-list i { display: block; font-size: 40px; color: #b8c4d8; margin-bottom: 8px; }
+.zl-empty-list .btn-start { margin-top: 12px; background: var(--zl-grad); color: #fff; border-radius: 20px; padding: 7px 18px; font-weight: 600; font-size: 13.5px; }
+
+/* ---------- khung chat ---------- */
+.zl-main {
+    background-color: var(--zl-chat);
+    background-image:
+        radial-gradient(circle at 15% 8%, rgba(106, 76, 255, .10), transparent 42%),
+        radial-gradient(circle at 88% 92%, rgba(47, 107, 255, .11), transparent 46%),
+        radial-gradient(rgba(15, 28, 51, .05) 1.2px, transparent 1.4px);
+    background-size: auto, auto, 22px 22px;
+}
+.zl-head { height: 66px; background: rgba(255, 255, 255, .9); -webkit-backdrop-filter: saturate(1.4) blur(10px); backdrop-filter: saturate(1.4) blur(10px); border-bottom: 0; box-shadow: 0 1px 0 var(--zl-line), 0 6px 16px rgba(15, 28, 51, .04); position: relative; z-index: 2; }
+.zl-head .zl-av { width: 44px; height: 44px; }
+.zl-hname { font-size: 17px; font-weight: 700; }
+.zl-hname .lead { background: var(--zl-grad); color: #fff; font-weight: 600; }
+.zl-hbtns .zl-ico { color: #3b4d6b; }
+.zl-hbtns .zl-ico:hover { background: var(--zl-blue-soft); color: var(--zl-blue); }
+.zl-hbtns .zl-ico.on { background: var(--zl-blue-soft); color: var(--zl-blue); }
+.zl-sbar { box-shadow: 0 2px 8px rgba(15, 28, 51, .05); }
+.zl-sbar input { border-radius: 18px; background: #f1f4f9; border-color: transparent; padding: 0 14px; height: 34px; }
+.zl-msgs { padding: 16px 22px 10px; }
+.zl-sep { margin: 18px 0 12px; }
+.zl-sep span { background: rgba(255, 255, 255, .92); color: #5b6b85; font-weight: 600; box-shadow: 0 1px 4px rgba(15, 28, 51, .08); padding: 3px 12px; }
+.zl-sys span { background: rgba(255, 255, 255, .72); color: #4a5b75; box-shadow: 0 1px 3px rgba(15, 28, 51, .06); }
+.zl-m { margin-top: 3px; }
+.zl-m.first { margin-top: 14px; }
+.zl-mc { max-width: min(72%, 640px); }
+.zl-nm { font-weight: 600; color: #5b6b85; margin-left: 6px; }
+.zl-b { border-radius: 18px; padding: 9px 14px 7px; font-size: 15px; line-height: 1.45; box-shadow: 0 1px 2px rgba(15, 28, 51, .08); }
+.zl-m.other:not(.first) .zl-b { border-top-left-radius: 6px; }
+.zl-m.other:not(.last) .zl-b { border-bottom-left-radius: 6px; }
+.zl-m.me:not(.first) .zl-b { border-top-right-radius: 6px; }
+.zl-m.me:not(.last) .zl-b { border-bottom-right-radius: 6px; }
+.zl-m.me .zl-b { background: var(--zl-grad); color: #fff; box-shadow: 0 4px 14px rgba(79, 70, 229, .28); }
+.zl-m.me .zl-b a { color: #fff; text-decoration: underline; }
+.zl-m.me .zl-b .zl-mn { color: #fff; background: rgba(255, 255, 255, .22); border-radius: 6px; padding: 0 4px; }
+.zl-m.me .zl-t { color: rgba(255, 255, 255, .78); }
+.zl-m.me .zl-call-s { color: rgba(255, 255, 255, .82); }
+.zl-m.me .zl-call-t { color: #fff; }
+.zl-t { font-size: 11px; }
+.zl-tx.zl-big { font-size: 34px; line-height: 1.15; padding: 0 2px; }
+.zl-b:has(.zl-tx.zl-big) { background: transparent !important; box-shadow: none !important; padding: 2px 4px 0; }
+.zl-b:has(.zl-tx.zl-big) .zl-t { color: var(--zl-sub) !important; }
+.zl-b.hit { outline: 2px solid #ffd54a; } .zl-b.cur { outline: 2px solid #ff9800; }
+.zl-m.me .zl-b.cur { background: #7a5cff; }
+.zl-act { border-radius: 12px; padding: 3px; box-shadow: 0 4px 14px rgba(15, 28, 51, .18); }
+.zl-act button { border-radius: 8px; }
+.zl-st span { background: rgba(255, 255, 255, .85); color: #5b6b85; box-shadow: 0 1px 3px rgba(15, 28, 51, .08); font-weight: 600; }
+.zl-st span.seen { color: var(--zl-blue); }
+.zl-down { color: var(--zl-blue); box-shadow: 0 4px 14px rgba(15, 28, 51, .22); }
+.zl-noti { color: var(--zl-sub); }
+.zl-noti i { background: var(--zl-grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; opacity: .85; }
+.zl-m.recalled .zl-b { background: transparent !important; box-shadow: none !important; border: 1px dashed #b9c6db; color: var(--zl-sub) !important; font-style: italic; }
+.zl-m.recalled .zl-t { color: var(--zl-sub) !important; }
+.zl-m.pending .zl-b { opacity: .62; }
+
+/* ---------- ô soạn tin (một hàng gọn, dùng được cả trên điện thoại) ---------- */
+.zl-comp { background: rgba(255, 255, 255, .94); border-top: 0; box-shadow: 0 -1px 0 var(--zl-line); padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px)); }
+.zl-tools { position: absolute; left: 22px; bottom: calc(15px + env(safe-area-inset-bottom, 0px)); padding: 0; z-index: 2; gap: 0; }
+.zl-tools .zl-ico { width: 34px; height: 34px; font-size: 20px; border-radius: 50%; }
+.zl-inrow { background: #f1f4f9; border-radius: 24px; padding: 3px 6px 3px 82px; gap: 6px; transition: box-shadow .15s, background .15s; align-items: flex-end; }
+.zl-inrow:focus-within { background: #fff; box-shadow: 0 0 0 2px rgba(47, 107, 255, .35); }
+.zl-inrow textarea { padding: 9px 2px; min-height: 40px; }
+.zl-send { width: 38px; height: 38px; border-radius: 50%; margin-bottom: 0; font-size: 20px; transition: transform .12s, background .15s; }
+.zl-send.has { background: var(--zl-grad); color: #fff; box-shadow: 0 4px 12px rgba(79, 70, 229, .35); }
+.zl-send.has:hover { filter: brightness(1.07); }
+.zl-send:active { transform: scale(.92); }
+.zl-emoji, .zl-mention { border-radius: 14px; box-shadow: var(--zl-shadow); border: 1px solid var(--zl-line); }
+.zl-emoji { left: 14px; }
+.zl-err { padding: 4px 18px 0; }
+
+/* ---------- cột thông tin & hộp thoại ---------- */
+.zl-info { border-left: 1px solid var(--zl-line); }
+.zl-info-h { font-weight: 700; }
+.zl-itop .zl-av { width: 72px; height: 72px; }
+.zl-quick .c { background: #eef2f8; transition: background .15s, color .15s; }
+.zl-quick button:hover .c, .zl-quick a:hover .c { background: var(--zl-grad); color: #fff; }
+.zl-sec { border-bottom-color: var(--zl-chat); }
+.zl-app .dropdown-menu { border-radius: 12px; box-shadow: var(--zl-shadow); }
+.modal-content { border: 0; border-radius: 16px; box-shadow: 0 20px 60px rgba(15, 28, 51, .25); }
+.modal-header { border-bottom: 1px solid var(--zl-line); }
+.modal-footer { border-top: 1px solid var(--zl-line); }
+
+/* ---------- tin nhắn riêng: chọn người để nhắn ---------- */
+.dm-pick { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 8px 10px; border-radius: 12px; background: none; border: 0; }
+.dm-pick:hover, .dm-pick:focus-visible { background: var(--zl-blue-hover); outline: none; }
+.dm-pick .t { min-width: 0; flex: 1; }
+.dm-pick .t b { display: block; font-weight: 600; font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dm-pick .t small { color: var(--zl-sub); font-size: 12.5px; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dm-pick .zl-av { width: 42px; height: 42px; }
+.dm-privacy { display: flex; align-items: center; gap: 8px; margin: 10px 18px 0; padding: 7px 12px; border-radius: 10px; background: #eef7f1; color: #1b7a47; font-size: 12.5px; }
+
+/* ---------- chuyển giữa Nhóm / Cá nhân ---------- */
+.dm-chat { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.zl-app.view-dm #teamMain, .zl-app.view-team #dmMain { display: none !important; }
+.zl-app.view-dm .zl-info { display: none !important; }
+.zl-app.view-dm #zlCatWrap, .zl-app.view-dm #zlCreateBtn, .zl-app.view-team #dmNewBtn { display: none !important; }
+
+/* ---------- điện thoại ---------- */
+@media (max-width: 767px) {
+    .zl-left { width: 100%; }
+    .zl-head { height: 58px; padding: 0 8px; gap: 8px; }
+    .zl-head .zl-av { width: 40px; height: 40px; }
+    .zl-hname { font-size: 16px; }
+    .zl-hname .lead { display: none; }
+    .zl-hsub { font-size: 12px; }
+    .zl-hbtns { gap: 0; }
+    .zl-hbtns .zl-ico { width: 34px; height: 34px; font-size: 19px; }
+    .zl-msgs { padding: 12px 10px 8px; }
+    .zl-mc { max-width: 84%; }
+    .zl-b { font-size: 15px; }
+    .zl-comp { padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px)); }
+    .zl-tools { left: 16px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
+    .zl-tools .zl-ico { width: 32px; height: 32px; font-size: 19px; }
+    .zl-inrow { padding-left: 74px; }
+    .zl-row { height: 68px; }
+}
+/* Màn hình cảm ứng: chạm vào tin nhắn để hiện nút Sao chép / Xóa / Thu hồi và giờ gửi */
+@media (hover: none) { .zl-m:hover .zl-act { display: none; } .zl-m.tap .zl-act { display: flex; } .zl-m.tap .zl-t { display: block; } }
+@media (prefers-reduced-motion: reduce) { .zl-app * { transition: none !important; } }

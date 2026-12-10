@@ -1,0 +1,20 @@
+.ttd-tbl-tools{display:flex;justify-content:flex-end;gap:6px;padding:4px 8px 4px;margin:0}
+.ttd-tbl-tools button{border:1px solid #d5dde8;background:#fff;color:#334155;border-radius:8px;font-size:12px;font-weight:600;padding:2px 9px;line-height:1.6;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.ttd-tbl-tools button:hover{background:var(--ttd-blue,#0f6cbd);border-color:var(--ttd-blue,#0f6cbd);color:#fff}
+.ttd-tbl-tools button[disabled]{opacity:.55;cursor:wait}
+.ttd-export-fab[hidden]{display:none!important}
+.ttd-export-fab.hdr{position:fixed;right:10px;bottom:auto;top:60px;z-index:2600}
+.ttd-export-fab.hdr .ttd-export-panel{position:static;display:none;box-shadow:0 14px 40px rgba(15,23,42,.28)}
+.ttd-export-fab.hdr .ttd-export-panel.open{display:block}
+.ttd-export-fab{position:fixed;right:16px;bottom:18px;z-index:1045}
+.ttd-export-fab>button.main{width:48px;height:48px;border-radius:50%;border:0;background:var(--ttd-blue,#0f6cbd);color:#fff;font-size:20px;box-shadow:0 6px 18px rgba(15,60,120,.35);cursor:pointer}
+.ttd-export-panel{position:absolute;right:0;bottom:58px;width:330px;max-width:92vw;max-height:70vh;overflow:auto;background:#fff;border-radius:14px;box-shadow:0 14px 40px rgba(15,23,42,.28);display:none;font-size:13px}
+.ttd-export-panel.open{display:block}
+.ttd-export-panel h6{margin:0;padding:10px 14px;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:#64748b;background:#f8fafc;border-bottom:1px solid #e5eaf1;border-top:1px solid #e5eaf1}
+.ttd-export-panel h6:first-child{border-top:0;border-radius:14px 14px 0 0}
+.ttd-export-panel a{display:flex;justify-content:space-between;gap:8px;padding:8px 14px;color:#1e293b;text-decoration:none;cursor:pointer;border-bottom:1px solid #f1f4f8}
+.ttd-export-panel a:hover{background:#eef5fd}
+.ttd-export-panel a small{color:#94a3b8;white-space:nowrap}
+.ttd-export-panel .foot{padding:8px 14px;color:#94a3b8;font-size:11px}
+.ttd-export-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0f172a;color:#fff;border-radius:999px;padding:8px 18px;z-index:2200;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+@media print{.ttd-export-fab,.ttd-tbl-tools,.ttd-export-toast{display:none!important}}

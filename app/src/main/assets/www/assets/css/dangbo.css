@@ -1,0 +1,80 @@
+/* Ứng dụng Đảng bộ: nền đỏ - vàng cờ Đảng */
+:root{--db-red:#c8102e;--db-red2:#9b0a1f;--db-gold:#ffd23f;--db-gold2:#ffb000;--db-ink:#3b0a12}
+.db-page .ttd-appbar{background:linear-gradient(90deg,#8f0a1d 0%,#c8102e 100%)!important}
+.db-page .app-tab:hover{color:var(--db-red);background:#fff5f6}
+.db-page .app-tab.active{color:var(--db-red);border-bottom-color:var(--db-red)}
+.db-page .app-tabs-home,.db-page .app-tabs-title i{color:var(--db-red)}
+.db-page .btn-primary{background:var(--db-red);border-color:var(--db-red)}
+.db-page .btn-primary:hover{background:var(--db-red2);border-color:var(--db-red2)}
+.db-page .btn-outline-primary{color:var(--db-red);border-color:var(--db-red)}
+.db-page .btn-outline-primary:hover{background:var(--db-red);border-color:var(--db-red);color:#fff}
+.db-page .ttd-page-head h1{color:var(--db-red2)}
+
+.db-page,.db-page .db-card,.db-page .db-ticker,.db-page .db-cover,.db-page .db-kpi,.db-page .db-event{font-family:var(--font-gilroy,'SVN-Gilroy','Plus Jakarta Sans','Segoe UI',system-ui,sans-serif)}
+.db-page .btn,.db-page .form-control,.db-page .form-select{font-family:inherit}
+
+/* Ticker chạy chữ khẩu hiệu */
+.db-ticker{background:linear-gradient(90deg,var(--db-red2),var(--db-red));color:var(--db-gold);overflow:hidden;white-space:nowrap;border-bottom:2px solid var(--db-gold);font-weight:700;font-size:13px;letter-spacing:.04em}
+.db-ticker-in{display:inline-block;padding:6px 0;animation:dbTick 46s linear infinite}
+.db-ticker:hover .db-ticker-in{animation-play-state:paused}
+.db-ticker-in span{margin:0 28px}.db-ticker-in span::before{content:"★";margin-right:10px;color:#fff}
+@keyframes dbTick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* Carousel banner */
+.db-hero{position:relative;border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(155,10,31,.28);background:var(--db-red2);margin-bottom:16px;aspect-ratio:1200/320}
+.db-hero .db-slide{position:absolute;inset:0;opacity:0;transition:opacity .9s ease;pointer-events:none}
+.db-hero .db-slide.on{opacity:1}
+.db-hero .db-slide svg{display:block;width:100%;height:100%}
+.db-hero-dots{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:7px;z-index:2}
+.db-hero-dots button{width:9px;height:9px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.5);cursor:pointer}
+.db-hero-dots button.on{background:var(--db-gold);width:24px;border-radius:6px}
+.db-hero-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:2;border:0;background:rgba(0,0,0,.25);color:#fff;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .2s}
+.db-hero:hover .db-hero-nav{opacity:1}.db-hero-nav.l{left:10px}.db-hero-nav.r{right:10px}
+.db-divider{height:22px;margin:4px 0 14px;border-radius:6px;background:url(../img/dangbo/divider.svg) center/cover}
+
+/* Thẻ */
+.db-card{background:#fff;border:1px solid #f0d5d9;border-radius:14px;box-shadow:0 2px 10px rgba(155,10,31,.06)}
+.db-card>.db-card-h{display:flex;align-items:center;gap:8px;padding:11px 16px;border-bottom:2px solid var(--db-gold);font-weight:800;color:var(--db-red2);font-size:14.5px}
+.db-card>.db-card-h i{color:var(--db-red)}
+.db-card>.db-card-b{padding:14px 16px}
+.db-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:16px}
+.db-kpi{display:flex;gap:12px;align-items:center;padding:13px 14px;border-radius:14px;background:linear-gradient(135deg,#fff,#fff5f6);border:1px solid #f0d5d9;text-decoration:none;color:inherit}
+.db-kpi .ic{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--db-red),var(--db-red2));color:var(--db-gold);display:flex;align-items:center;justify-content:center;font-size:21px;flex-shrink:0}
+.db-kpi .l{font-size:12px;color:#7a5a60;display:block}.db-kpi b{font-size:22px;color:var(--db-red2);line-height:1.1}.db-kpi .s{font-size:11.5px;color:#9b7f84;display:block}
+.db-kpi.warn .ic{background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff}
+
+/* Đếm ngược kỷ niệm */
+.db-events{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.db-event{display:flex;gap:12px;align-items:center;padding:11px 13px;border-radius:12px;background:linear-gradient(135deg,var(--db-red2),var(--db-red));color:#fff;position:relative;overflow:hidden}
+.db-event::after{content:"★";position:absolute;right:-6px;bottom:-22px;font-size:84px;color:rgba(255,210,63,.14)}
+.db-event .d{min-width:54px;text-align:center;background:var(--db-gold);color:var(--db-red2);border-radius:10px;padding:4px 2px;line-height:1.05}
+.db-event .d b{font-size:22px;display:block}.db-event .d small{font-size:10px;font-weight:700}
+.db-event .t{font-size:13px;font-weight:600;line-height:1.3}.db-event .t small{display:block;color:#ffe9a8;font-weight:500}
+
+/* Sổ tay đảng viên (bìa) */
+.db-cover{display:flex;gap:18px;align-items:center;padding:18px 20px;border-radius:16px;color:#fff;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--db-red2),var(--db-red) 60%,#e11b33);box-shadow:0 10px 26px rgba(155,10,31,.3);border:3px solid var(--db-gold);margin-bottom:16px}
+.db-cover::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 90% 10%,rgba(255,226,122,.35),transparent 55%)}
+.db-cover>*{position:relative}
+.db-cover .emb{width:104px;height:auto;flex-shrink:0;filter:drop-shadow(0 2px 6px rgba(0,0,0,.3))}
+.db-cover small{letter-spacing:.14em;color:var(--db-gold);font-weight:700;display:block;font-size:11.5px}
+.db-cover h2{font-size:24px;font-weight:800;margin:2px 0 4px;color:#fff}
+.db-cover .meta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:#ffe9a8}
+.db-chip{display:inline-block;padding:2px 10px;border-radius:999px;font-size:11.5px;font-weight:700}
+.db-chip.official{background:#dcfce7;color:#166534}.db-chip.probation{background:#fef3c7;color:#92400e}.db-chip.transferred,.db-chip.inactive{background:#e5e7eb;color:#475569}
+.db-chip.planned,.db-chip.open{background:#e0f2fe;color:#075985}.db-chip.done{background:#dcfce7;color:#166534}.db-chip.cancelled{background:#e5e7eb;color:#475569}.db-chip.doing{background:#fef3c7;color:#92400e}
+.db-chip.late{background:#fee2e2;color:#b91c1c}
+.db-note{border-left:4px solid var(--c,#64748b);background:#fff;border-radius:10px;padding:10px 14px;margin-bottom:10px;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.db-note h6{margin:0 0 2px;font-weight:800;font-size:14px}.db-note .m{font-size:11.5px;color:#7c8794}.db-note p{margin:6px 0 0;white-space:pre-wrap;font-size:13.5px}
+.db-table th{background:#fff5f6;color:var(--db-red2);font-size:12.5px;white-space:nowrap}
+.db-table td{vertical-align:middle;font-size:13.5px}
+.db-ava{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--db-red),var(--db-red2));color:var(--db-gold);display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex-shrink:0}
+.db-about-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.db-pillar{padding:16px;border-radius:14px;background:#fff;border:1px solid #f0d5d9;border-top:5px solid var(--db-red)}
+.db-pillar i{font-size:26px;color:var(--db-red)}.db-pillar h6{font-weight:800;margin:8px 0 4px;color:var(--db-red2)}.db-pillar p{margin:0;font-size:13.5px;color:#4b3a3e}
+.db-timeline{position:relative;margin:0;padding:0 0 0 26px;list-style:none}
+.db-timeline::before{content:"";position:absolute;left:8px;top:4px;bottom:4px;width:3px;background:linear-gradient(var(--db-red),var(--db-gold))}
+.db-timeline li{position:relative;margin-bottom:14px}
+.db-timeline li::before{content:"★";position:absolute;left:-27px;top:-1px;width:20px;height:20px;border-radius:50%;background:var(--db-red);color:var(--db-gold);font-size:11px;display:flex;align-items:center;justify-content:center}
+.db-timeline b{color:var(--db-red2)}
+@media (max-width:575.98px){.db-cover{flex-direction:column;text-align:center}.db-cover .meta{justify-content:center}.db-hero{border-radius:12px}}
+@media (prefers-reduced-motion:reduce){.db-ticker-in{animation:none}.db-hero .db-slide{transition:none}}

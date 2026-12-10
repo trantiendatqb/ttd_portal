@@ -1,0 +1,122 @@
+/* TTD Portal - giao diện hiện đại, gọn gàng, đồng bộ (nạp tự động bởi render_app_header) */
+:root{
+  --ttd-blue:#0f6cbd;--ttd-blue-d:#115ea3;--ttd-ink:#1e293b;--ttd-muted:#64748b;--ttd-line:#e5eaf1;
+  --ttd-radius:14px;--ttd-shadow:0 1px 2px rgba(15,23,42,.05),0 10px 28px rgba(15,23,42,.07);
+}
+body{font-family:'Plus Jakarta Sans','Segoe UI',system-ui,sans-serif;color:var(--ttd-ink);-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,h5,h6{letter-spacing:-.01em}
+a{text-underline-offset:3px}
+
+/* Thẻ */
+.card,.ttd-card{border:1px solid rgba(15,23,42,.06)!important;border-radius:var(--ttd-radius)!important;box-shadow:var(--ttd-shadow)!important;overflow:hidden}
+.ttd-card{background:rgba(255,255,255,.96);backdrop-filter:blur(8px)}
+.card-header{background:rgba(248,250,252,.85)!important;border-bottom:1px solid var(--ttd-line)!important;padding:.8rem 1.1rem;font-weight:700}
+.card-body{padding:1.1rem}
+
+/* Bảng */
+.table{--bs-table-bg:transparent;margin-bottom:0}
+.table>thead>tr>th{background:#f8fafc;color:var(--ttd-muted);font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid var(--ttd-line);white-space:nowrap}
+.table>tbody>tr>td{border-color:#eef2f7;vertical-align:middle}
+.table-hover>tbody>tr:hover>*{background:#f5f9ff}
+.table-responsive{border-radius:10px}
+
+/* Nút, ô nhập */
+.btn{border-radius:10px;font-weight:600;transition:transform .08s ease,box-shadow .15s ease,background .15s ease}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:linear-gradient(180deg,#1a7ad0,var(--ttd-blue-d))!important;border-color:var(--ttd-blue-d)!important;box-shadow:0 2px 8px rgba(15,108,189,.25)}
+.btn-primary:hover{box-shadow:0 4px 14px rgba(15,108,189,.35)}
+.btn-sm{border-radius:8px}
+.form-control,.form-select{border-radius:10px;border-color:#d5dde8}
+.form-control:focus,.form-select:focus{border-color:var(--ttd-blue);box-shadow:0 0 0 .22rem rgba(15,108,189,.15)}
+.form-label{color:#334155}
+.input-group>.form-control,.input-group>.form-select{border-radius:10px}
+.input-group>.form-control:not(:last-child),.input-group>.form-select:not(:last-child){border-top-right-radius:0;border-bottom-right-radius:0}
+.input-group>.form-control:not(:first-child),.input-group>.form-select:not(:first-child){border-top-left-radius:0;border-bottom-left-radius:0}
+
+/* Nhãn, thông báo, tab */
+.badge{font-weight:600;letter-spacing:.01em;border-radius:999px;padding:.38em .7em}
+.alert{border-radius:12px;border:0;box-shadow:0 1px 3px rgba(15,23,42,.06)}
+.nav-tabs{border-bottom:1px solid var(--ttd-line)}
+.nav-tabs .nav-link{border:0;border-bottom:3px solid transparent;color:var(--ttd-muted);font-weight:600;border-radius:0;padding:.7rem 1rem}
+.nav-tabs .nav-link:hover{color:var(--ttd-blue)}
+.nav-tabs .nav-link.active{color:var(--ttd-blue);background:transparent;border-bottom-color:var(--ttd-blue)}
+.modal-content{border:0;border-radius:16px;box-shadow:0 24px 60px rgba(15,23,42,.25)}
+
+/* Header + thanh tab ứng dụng */
+.ttd-appbar{box-shadow:0 2px 12px rgba(15,60,120,.18)}
+.app-tabs{box-shadow:0 2px 10px rgba(15,23,42,.05)!important}
+.app-tab{border-radius:0}
+
+/* Tiêu đề trang */
+.ttd-page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin:2px 0 16px}
+.ttd-page-head h1{font-size:1.35rem;font-weight:800;margin:0;color:#0f172a}
+.ttd-page-head p{margin:2px 0 0;color:var(--ttd-muted);font-size:.9rem}
+.ttd-page-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+/* Thẻ chỉ số (KPI) */
+.ttd-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-bottom:16px}
+.ttd-kpi{display:flex;align-items:center;gap:14px;padding:14px 16px;background:rgba(255,255,255,.96);border:1px solid rgba(15,23,42,.06);border-radius:var(--ttd-radius);box-shadow:var(--ttd-shadow);text-decoration:none;color:inherit;transition:transform .12s ease,box-shadow .15s ease}
+a.ttd-kpi:hover{transform:translateY(-2px);color:inherit;box-shadow:0 12px 32px rgba(15,23,42,.12)}
+.ttd-kpi-ic{width:46px;height:46px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;font-size:1.35rem;flex-shrink:0}
+.ttd-kpi-tx{display:flex;flex-direction:column;min-width:0}
+.ttd-kpi-l{font-size:.78rem;color:var(--ttd-muted);font-weight:600}
+.ttd-kpi-v{font-size:1.5rem;line-height:1.15;font-weight:800;color:#0f172a;white-space:nowrap}
+.ttd-kpi-s{font-size:.76rem;color:var(--ttd-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tone-primary .ttd-kpi-ic{background:#e3f0fc;color:#0f6cbd}.tone-success .ttd-kpi-ic{background:#dcf5e5;color:#15803d}
+.tone-warning .ttd-kpi-ic{background:#fdf0d5;color:#b45309}.tone-danger .ttd-kpi-ic{background:#fde4e8;color:#be123c}
+.tone-info .ttd-kpi-ic{background:#d9f3f8;color:#0e7490}.tone-violet .ttd-kpi-ic{background:#ece4fb;color:#6d28d9}
+
+/* Biểu đồ */
+.ttd-chart{position:relative;width:100%}
+.ttd-chart-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#94a3b8;background:repeating-linear-gradient(135deg,#f8fafc,#f8fafc 10px,#f3f6fa 10px,#f3f6fa 20px);border-radius:12px;font-size:.9rem}
+.ttd-chart-empty i{font-size:1.8rem}
+.ttd-section-title{font-size:.95rem;font-weight:700;margin:0;display:flex;align-items:center;gap:8px}
+.ttd-section-title i{color:var(--ttd-blue)}
+
+/* Tiện ích */
+.ttd-live{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:#15803d}
+.ttd-live:before{content:"";width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:ttdPulse 1.6s infinite}
+@keyframes ttdPulse{70%{box-shadow:0 0 0 9px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+.ttd-progress{height:8px;border-radius:999px;background:#eaf0f7;overflow:hidden}
+.ttd-progress>i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#0f6cbd,#3b9be8)}
+.ttd-num{font-variant-numeric:tabular-nums}
+::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-thumb{background:#c9d3e0;border-radius:9px}::-webkit-scrollbar-thumb:hover{background:#aebbd0}
+@media (max-width:576px){.ttd-kpi-v{font-size:1.25rem}.card-body{padding:.9rem}.ttd-page-head h1{font-size:1.15rem}}
+@media print{.ttd-appbar,.app-tabs,.no-print{display:none!important}.card,.ttd-card{box-shadow:none!important}}
+
+/* ===== Di động: gọn, dễ chạm, không tràn ngang ===== */
+html,body{max-width:100%;overflow-x:hidden}
+@media (max-width:767.98px){
+  .container,.container-fluid{padding-left:12px!important;padding-right:12px!important}
+  .container.py-4,.container-fluid.py-4{padding-top:.9rem!important;padding-bottom:1rem!important}
+  .ttd-page-head{align-items:stretch;flex-direction:column;gap:8px;margin-bottom:12px}
+  .ttd-page-actions{width:100%}
+  .ttd-page-actions .btn{flex:1 1 auto}
+  .ttd-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .ttd-kpi{padding:10px 11px;gap:9px}
+  .ttd-kpi-ic{width:36px;height:36px;font-size:1.05rem;border-radius:10px}
+  .ttd-kpi-v{font-size:1.15rem}.ttd-kpi-l{font-size:.72rem;line-height:1.25}.ttd-kpi-s{font-size:.7rem}
+  .card{border-radius:12px!important}
+  .card-header{padding:.65rem .85rem;flex-wrap:wrap;gap:6px}
+  .table{font-size:.8rem}
+  .table>thead>tr>th{font-size:.68rem}
+  .table>:not(caption)>*>*{padding:.45rem .5rem}
+  .table-responsive{-webkit-overflow-scrolling:touch}
+  .btn{min-height:38px}.btn-sm{min-height:32px}
+  .form-control,.form-select{font-size:16px}  /* tránh iOS tự phóng to khi nhập */
+  .nav-pills,.nav-tabs{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;white-space:nowrap;scrollbar-width:none}
+  .nav-pills::-webkit-scrollbar,.nav-tabs::-webkit-scrollbar{display:none}
+  .nav-pills .nav-link,.nav-tabs .nav-link{flex-shrink:0}
+  .modal-dialog{margin:.5rem}
+  .modal-content{border-radius:14px}
+  .alert{font-size:.88rem}
+  h5.fw-bold{font-size:1.05rem}
+}
+@media (max-width:420px){
+  .ttd-kpis{grid-template-columns:1fr 1fr}
+  .ttd-kpi-ic{display:none}
+}
+
+/* Modal cuộn được khi <form> bọc header/body/footer (Bootstrap chỉ cuộn khi .modal-body là con trực tiếp của .modal-content) */
+.modal-dialog-scrollable .modal-content>form{display:flex;flex-direction:column;min-height:0;max-height:100%;overflow:hidden}
+.modal-dialog-scrollable .modal-content>form>.modal-body{overflow-y:auto;min-height:0}

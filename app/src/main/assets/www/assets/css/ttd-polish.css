@@ -1,0 +1,32 @@
+/* TTD Polish – lớp cải thiện giao diện dùng chung cho mọi trang (chỉ bổ sung, không ghi đè bố cục có sẵn). */
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{-webkit-tap-highlight-color:transparent;text-rendering:optimizeLegibility}
+/* Vòng focus rõ ràng khi dùng bàn phím (không hiện khi bấm chuột) */
+:focus-visible{outline:3px solid rgba(15,108,189,.55);outline-offset:2px;border-radius:6px}
+.form-control:focus-visible,.form-select:focus-visible{outline:0}
+/* Nút: phản hồi bấm mượt */
+.btn{transition:transform .12s ease,box-shadow .2s ease,background-color .2s ease,border-color .2s ease,opacity .2s ease}
+.btn:active:not(:disabled){transform:translateY(1px) scale(.985)}
+/* Cảm ứng: vùng bấm >= 40px; ô nhập 16px để iOS không tự phóng to */
+@media (pointer:coarse){.btn:not(.btn-sm):not(.btn-close),.form-control:not(textarea),.form-select{min-height:42px}.btn-sm{min-height:34px}}
+@media (max-width:767.98px){input.form-control,select.form-select,textarea.form-control{font-size:16px}}
+/* Bảng: cuộn ngang mượt khi quá rộng (lớp do ttd-polish.js gắn) */
+table.ttd-tscroll{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.table-responsive{-webkit-overflow-scrolling:touch}
+.table>tbody>tr{transition:background-color .15s ease}
+/* Thanh cuộn mảnh */
+*{scrollbar-width:thin;scrollbar-color:rgba(100,116,139,.45) transparent}
+::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-thumb{background:rgba(100,116,139,.4);border-radius:8px;border:2px solid transparent;background-clip:content-box}::-webkit-scrollbar-thumb:hover{background:rgba(100,116,139,.65);background-clip:content-box}
+/* Biểu mẫu đang gửi: tránh bấm đúp */
+form.ttd-busy{cursor:progress}
+form.ttd-busy [type=submit],form.ttd-busy button:not([type]){opacity:.65;pointer-events:none;position:relative}
+form.ttd-busy [type=submit]::after,form.ttd-busy button:not([type])::after{content:"";display:inline-block;width:.9em;height:.9em;margin-left:.5em;vertical-align:-.1em;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:ttdspin .7s linear infinite}
+@keyframes ttdspin{to{transform:rotate(360deg)}}
+/* Thông báo nổi (mất mạng / kết nối lại) */
+.ttd-toast{position:fixed;left:50%;top:14px;transform:translate(-50%,-140%);z-index:3000;max-width:92vw;padding:9px 16px;border-radius:999px;background:#1f2937;color:#fff;font-size:14px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.28);transition:transform .35s cubic-bezier(.2,.9,.3,1.2);pointer-events:none;display:flex;align-items:center;gap:8px}
+.ttd-toast.show{transform:translate(-50%,0)}
+.ttd-toast.bad{background:#b42318}.ttd-toast.good{background:#067647}
+/* Thông báo thành công tự mờ dần */
+.alert.ttd-fadeout{transition:opacity .6s ease,max-height .6s ease,margin .6s ease,padding .6s ease;opacity:0;max-height:0!important;margin-top:0!important;margin-bottom:0!important;padding-top:0!important;padding-bottom:0!important;overflow:hidden;border-width:0}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media print{.ttd-toast{display:none!important}table.ttd-tscroll{display:table;overflow:visible}}

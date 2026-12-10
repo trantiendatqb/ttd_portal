@@ -1,0 +1,5 @@
+CANH BAO BAO MAT
+Archive nguon ban dau co chua config/db.local.php voi thong tin dang nhap MySQL that.
+File nay da duoc loai khoi project Android va khong duoc dong goi vao ban offline.
+Vi thong tin da xuat hien trong tep da tai len, hay doi mat khau tai khoan MySQL/hosting ngay,
+kiem tra lai quyen truy cap CSDL va khong chia se lai archive goc.

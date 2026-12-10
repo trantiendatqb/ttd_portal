@@ -1,0 +1,199 @@
+@font-face {
+    font-family: 'SVN-Gilroy';
+    src: url('../fonts/SVN-Gilroy-Regular.woff2') format('woff2'),
+         url('../fonts/SVN-Gilroy-Regular.woff') format('woff'),
+         url('../fonts/SVN-Gilroy-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'SVN-Gilroy';
+    src: url('../fonts/SVN-Gilroy-Medium.woff2') format('woff2'),
+         url('../fonts/SVN-Gilroy-Medium.woff') format('woff'),
+         url('../fonts/SVN-Gilroy-Medium.ttf') format('truetype');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'SVN-Gilroy';
+    src: url('../fonts/SVN-Gilroy-SemiBold.woff2') format('woff2'),
+         url('../fonts/SVN-Gilroy-SemiBold.woff') format('woff'),
+         url('../fonts/SVN-Gilroy-SemiBold.ttf') format('truetype');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'SVN-Gilroy';
+    src: url('../fonts/SVN-Gilroy-Bold.woff2') format('woff2'),
+         url('../fonts/SVN-Gilroy-Bold.woff') format('woff'),
+         url('../fonts/SVN-Gilroy-Bold.ttf') format('truetype'),
+         url('../fonts/Bold.woff') format('woff');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+:root {
+    --font-gilroy: 'SVN-Gilroy', 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    --outlook-blue: #0f6cbd;
+    --outlook-blue-dark: #115ea3;
+    --outlook-bg-nav: rgba(243, 242, 241, 0.88);
+    --outlook-border: rgba(225, 223, 221, 0.92);
+    --outlook-hover: rgba(237, 235, 233, 0.92);
+    --outlook-active: rgba(207, 228, 250, 0.94);
+    --vn-bg-url: url('https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=3840&q=90');
+}
+
+*, *::before, *::after, body, button, input, select, textarea, table, th, td, label, a, div, span, p, h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-gilroy);
+}
+
+.bi, [class^="bi-"]::before, [class*=" bi-"]::before {
+    font-family: "bootstrap-icons" !important;
+}
+
+body.vn-bg-page {
+    position: relative;
+    min-height: 100vh;
+    background-color: #f4f6f9;
+    color: #1f2328;
+}
+
+/* Ảnh phong cảnh VN 4K với độ mờ/nhòe 70% */
+body.vn-bg-page::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: var(--vn-bg-url);
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    opacity: 0.55;
+    filter: blur(2px);
+    transition: background-image 0.8s ease-in-out;
+    z-index: -2;
+    pointer-events: none;
+}
+
+body.vn-bg-page::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.40);
+    z-index: -1;
+    pointer-events: none;
+}
+
+.glass-panel {
+    background: rgba(255, 255, 255, 0.90) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.glass-sidebar {
+    background: rgba(243, 242, 241, 0.88) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.brand-logo-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: inherit;
+}
+
+.brand-logo-badge {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #ffffff 0%, #dbeafe 100%);
+    color: #0f6cbd;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+    flex-shrink: 0;
+}
+
+@media (max-width: 991.98px) {
+    body.mail-app-body {
+        height: auto !important;
+        min-height: 100vh;
+        overflow-y: auto !important;
+    }
+    .workspace {
+        flex-direction: column !important;
+        height: auto !important;
+        overflow: visible !important;
+    }
+    .folder-pane {
+        width: 100% !important;
+        border-right: none !important;
+        border-bottom: 1px solid var(--outlook-border);
+        padding: 10px 12px !important;
+    }
+    .folder-nav-scroll {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        gap: 6px;
+        padding-bottom: 4px;
+    }
+    .folder-nav-scroll .folder-item {
+        white-space: nowrap;
+        margin-bottom: 0 !important;
+        padding: 6px 12px !important;
+    }
+    .list-pane {
+        width: 100% !important;
+        max-height: 44vh;
+        border-right: none !important;
+        border-bottom: 1px solid var(--outlook-border);
+    }
+    .read-pane {
+        width: 100% !important;
+        padding: 14px !important;
+    }
+    .search-box:not(#tbSearch) {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+    .top-bar {
+        height: auto !important;
+        padding: 8px 12px !important;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+}
+
+.fab-compose {
+    position: fixed;
+    right: 18px;
+    bottom: 20px;
+    z-index: 1040;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #0f6cbd, #115ea3);
+    color: #fff !important;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    box-shadow: 0 6px 18px rgba(15, 108, 189, 0.42);
+    text-decoration: none;
+}
+
+@media (max-width: 991.98px) {
+    .fab-compose {
+        display: inline-flex;
+    }
+}
