@@ -28,3 +28,12 @@ MUON CO BAN FULL OFFLINE:
 Can chuyen tung module PHP/API sang Kotlin/Java hoac backend local, thiet ke CSDL SQLite/Room,
 chuyen cac bang MySQL va quy tac phan quyen, dong bo, tep dinh kem, chat/realtime va kiem thu.
 Khong the chi bo website vao APK la tu chay duoc.
+
+
+CAP NHAT SUA LOI HTTP (10/12/2026):
+- Them quyen INTERNET cho Android.
+- Cho phep HTTP chi rieng host ttdn.unaux.com bang network_security_config.
+- Cac host khac van bi chan HTTP.
+- Can Build lai APK sau khi cap nhat source.
+CANH BAO: HTTP khong ma hoa thong tin dang nhap. Chi dung tam thoi neu may chu chua co HTTPS.
+Nen cau hinh HTTPS hop le tren hosting va doi URL sang https://ttdn.unaux.com, sau do tat cho phep cleartext.
